@@ -2,7 +2,7 @@
 
 ## 前置
 
-- DeepSeek Harness `0.2.1-rc.2` 或兼容版本；
+- DeepSeek Harness `0.3.0-rc.4` 或同系列后续版本；
 - Node.js `>=24`（DSH 自带运行时即可）；
 - Windows / macOS / Linux 均可运行，当前主要在 Windows 验证。
 

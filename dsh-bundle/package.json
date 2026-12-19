@@ -1,6 +1,6 @@
 {
   "name": "dsh-memory-calendar",
-  "version": "1.0.0-beta.2",
+  "version": "1.0.0-beta.3",
   "private": true,
   "type": "module",
   "description": "Local-first long-term memory for DeepSeek Harness",
@@ -21,10 +21,11 @@
     "INSTALL.md"
   ],
   "engines": {
-    "node": ">=24"
+    "node": ">=24",
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-tools": ">=0.1.0-rc.6 <0.3.0-0"
+    "@deepseek-ai/dsh-tools": ">=0.3.0-rc.4 <0.4.0-0"
   },
   "dsh": {
     "bundle": {

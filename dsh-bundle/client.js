@@ -8,50 +8,95 @@ window.__ModuleLoader__.load({
 
     const S = {
       page: {
-        padding: '24px', minHeight: '100%', fontSize: 14,
+        padding: '32px clamp(20px, 4vw, 48px) 56px',
+        maxWidth: 1180, margin: '0 auto', boxSizing: 'border-box',
+        minHeight: '100%', fontSize: 13.5, lineHeight: 1.55,
+        fontFamily: '"Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif',
         color: 'var(--dsw-alias-label-primary)',
         background: 'var(--dsw-alias-bg-base)',
       },
-      header: { display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 6 },
-      title: { fontSize: 20, fontWeight: 600, margin: 0 },
-      sub: { color: 'var(--dsw-alias-label-secondary)', fontSize: 12, marginBottom: 18, wordBreak: 'break-all' },
-      stats: { display: 'flex', gap: 10, marginBottom: 18, flexWrap: 'wrap' },
+      header: {
+        display: 'flex', flexDirection: 'column', gap: 8,
+        paddingBottom: 20, marginBottom: 20,
+        borderBottom: '1px solid var(--dsw-alias-border-l1)',
+      },
+      heroTop: { display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' },
+      eyebrow: {
+        fontSize: 10, fontWeight: 700, letterSpacing: '.14em',
+        color: 'var(--dsw-alias-label-secondary)',
+      },
+      title: { fontSize: 26, fontWeight: 650, letterSpacing: '-.02em', margin: 0, lineHeight: 1.2 },
+      versionBadge: {
+        fontSize: 10, fontWeight: 600, letterSpacing: '.02em',
+        padding: '2px 8px', borderRadius: 999,
+        color: 'var(--dsw-alias-label-secondary)',
+        background: 'var(--dsw-alias-bg-layer-2)',
+        border: '1px solid var(--dsw-alias-border-l1)',
+      },
+      stats: {
+        display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+        gap: 8, marginBottom: 14,
+      },
       card: {
-        flex: '1 1 120px', minWidth: 120, padding: '12px 14px', borderRadius: 10,
+        padding: '13px 14px', borderRadius: 12,
+        minWidth: 0,
+        background: 'var(--dsw-alias-bg-layer-1)',
+        border: '1px solid var(--dsw-alias-border-l1)',
+        boxShadow: '0 1px 2px rgba(0,0,0,.035)',
+      },
+      num: { fontSize: 24, fontWeight: 650, lineHeight: 1.1, letterSpacing: '-.02em', fontVariantNumeric: 'tabular-nums' },
+      label: { color: 'var(--dsw-alias-label-secondary)', fontSize: 11, marginTop: 6, letterSpacing: '.02em' },
+      columns: {
+        display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 330px), 1fr))',
+        gap: 16, alignItems: 'start',
+      },
+      col: {
+        minWidth: 0, padding: 16, borderRadius: 16,
         background: 'var(--dsw-alias-bg-layer-1)',
         border: '1px solid var(--dsw-alias-border-l1)',
       },
-      num: { fontSize: 22, fontWeight: 600, lineHeight: 1.2 },
-      label: { color: 'var(--dsw-alias-label-secondary)', fontSize: 12 },
-      columns: { display: 'flex', gap: 18, alignItems: 'flex-start', flexWrap: 'wrap' },
-      col: { flex: '1 1 300px', minWidth: 260 },
-      sectionTitle: { fontSize: 13, fontWeight: 600, margin: '0 0 8px' },
+      sectionTitle: { fontSize: 13, fontWeight: 650, letterSpacing: '-.01em', margin: '0 0 10px' },
       row: {
-        padding: '12px 14px', borderRadius: 8, marginBottom: 10,
+        padding: '11px 12px', borderRadius: 10, marginBottom: 8,
         border: '1px solid var(--dsw-alias-border-l1)',
-        background: 'var(--dsw-alias-bg-layer-1)',
+        background: 'var(--dsw-alias-bg-base)',
       },
       rowTitle: {
-        fontSize: 13, fontWeight: 500, marginBottom: 8, lineHeight: 1.55,
+        fontSize: 12.5, fontWeight: 550, marginBottom: 7, lineHeight: 1.5,
         display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
       },
-      rowMeta: { fontSize: 11, lineHeight: 1.5, color: 'var(--dsw-alias-label-secondary)', marginBottom: 10 },
+      rowMeta: { fontSize: 11, lineHeight: 1.5, color: 'var(--dsw-alias-label-secondary)', marginBottom: 8 },
       tag: {
-        display: 'inline-block', padding: '2px 8px', borderRadius: 999,
+        display: 'inline-block', padding: '4px 9px', borderRadius: 8,
         background: 'var(--dsw-alias-bg-layer-2)',
         color: 'var(--dsw-alias-label-secondary)',
-        fontSize: 11, margin: '3px 5px 3px 0', cursor: 'pointer',
+        fontSize: 11.5, lineHeight: 1.35, margin: '3px 5px 3px 0', cursor: 'pointer',
+        border: '1px solid transparent',
+        transition: 'background .15s ease, border-color .15s ease, color .15s ease',
       },
       tagActive: {
-        background: 'var(--dsw-alias-brand-primary)', color: '#fff',
+        background: 'var(--dsw-alias-label-primary)',
+        color: 'var(--dsw-alias-bg-base)',
+        border: '1px solid var(--dsw-alias-label-primary)',
+      },
+      tagList: {
+        maxHeight: 260, overflowY: 'auto', paddingRight: 4,
+        scrollbarGutter: 'stable',
       },
       error: { color: 'var(--dsw-alias-state-error-primary)', whiteSpace: 'pre-wrap' },
       note: { color: 'var(--dsw-alias-label-secondary)', fontSize: 12, lineHeight: 1.6, marginTop: 18 },
       panel: {
-        padding: '16px', borderRadius: 10, marginBottom: 20,
+        padding: '18px 20px', borderRadius: 16, marginBottom: 18,
         border: '1px solid var(--dsw-alias-border-l1)',
         background: 'var(--dsw-alias-bg-layer-1)',
+        boxShadow: '0 1px 2px rgba(0,0,0,.035)',
       },
+      notice: {
+        padding: '12px 16px', borderRadius: 12, marginBottom: 18,
+        border: '1px solid var(--dsw-alias-border-l1)',
+        background: 'var(--dsw-alias-bg-layer-2)',
+      },
+      noticeTitle: { fontSize: 12, fontWeight: 650, margin: '0 0 4px' },
       divider: {
         height: 1, background: 'var(--dsw-alias-border-l1)',
         margin: '16px 0 12px',
@@ -59,17 +104,17 @@ window.__ModuleLoader__.load({
       rowInline: { display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', marginBottom: 8 },
       field: { display: 'inline-flex', gap: 6, alignItems: 'center', fontSize: 12, color: 'var(--dsw-alias-label-secondary)' },
       select: {
-        padding: '3px 8px', borderRadius: 6,
+        padding: '6px 9px', borderRadius: 8,
         border: '1px solid var(--dsw-alias-border-l1)',
         background: 'var(--dsw-alias-bg-base)',
-        color: 'var(--dsw-alias-label-primary)', fontSize: 12,
+        color: 'var(--dsw-alias-label-primary)', fontSize: 11.5,
       },
-      saveNote: { fontSize: 11, color: 'var(--dsw-alias-label-secondary)' },
+      saveNote: { fontSize: 11, lineHeight: 1.55, color: 'var(--dsw-alias-label-secondary)' },
       brainRow: {
         display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap',
-        padding: '10px 12px', borderRadius: 8, marginTop: 6, marginBottom: 10,
+        padding: '12px 14px', borderRadius: 10, marginTop: 8, marginBottom: 8,
         border: '1px solid var(--dsw-alias-border-l1)',
-        background: 'var(--dsw-alias-bg-base)',
+        background: 'var(--dsw-alias-bg-layer-2)',
       },
       brainName: { fontSize: 13, fontWeight: 600 },
       brainPath: {
@@ -86,17 +131,20 @@ window.__ModuleLoader__.load({
         color: 'var(--dsw-alias-label-secondary)',
       },
       btn: {
-        fontSize: 11, padding: '3px 8px', borderRadius: 6, cursor: 'pointer',
+        fontSize: 11.5, padding: '5px 10px', borderRadius: 8, cursor: 'pointer',
         border: '1px solid var(--dsw-alias-border-l1)',
         background: 'var(--dsw-alias-bg-layer-1)',
         color: 'var(--dsw-alias-label-primary)',
+        transition: 'background .15s ease, border-color .15s ease, opacity .15s ease',
       },
       btnPrimary: {
-        background: 'var(--dsw-alias-brand-primary)', color: '#fff',
-        border: '1px solid var(--dsw-alias-brand-primary)',
+        background: 'var(--dsw-alias-label-primary)',
+        color: 'var(--dsw-alias-bg-base)',
+        border: '1px solid var(--dsw-alias-label-primary)',
+        fontWeight: 600,
       },
       input: {
-        fontSize: 11, padding: '3px 7px', borderRadius: 6,
+        fontSize: 11.5, padding: '6px 9px', borderRadius: 8,
         border: '1px solid var(--dsw-alias-border-l1)',
         background: 'var(--dsw-alias-bg-base)',
         color: 'var(--dsw-alias-label-primary)',
@@ -253,7 +301,8 @@ window.__ModuleLoader__.load({
 
     function MemorySettings() {
       const [state, setState] = useState({ loading: true, error: '', data: null });
-      const [selectedTag, setSelectedTag] = useState('');
+      const [selectedTags, setSelectedTags] = useState([]);
+      const [multiSelect, setMultiSelect] = useState(false);
       const [tagsOpen, setTagsOpen] = useState(false);
       const [packagesOpen, setPackagesOpen] = useState(true);
       const [tagSearch, setTagSearch] = useState('');
@@ -464,7 +513,7 @@ window.__ModuleLoader__.load({
         if (!data) return [];
         const query = pkgSearch.trim().toLowerCase();
         return (data.recent || []).filter((p) => {
-          if (selectedTag && !(p.filterTags || p.tags || []).includes(selectedTag)) return false;
+          if (selectedTags.length && !selectedTags.some((tag) => (p.filterTags || p.tags || []).includes(tag))) return false;
           if (month && !String(p.date || '').startsWith(month)) return false;
           if (day && p.date !== day) return false;
           if (query) {
@@ -479,10 +528,16 @@ window.__ModuleLoader__.load({
           }
           return true;
         });
-      }, [data, selectedTag, month, day, pkgSearch]);
+      }, [data, selectedTags, month, day, pkgSearch]);
       const tagQuery = tagSearch.trim().toLowerCase();
       const filteredTags = (data?.tags || [])
         .filter((t) => !tagQuery || String(t.tag || '').toLowerCase().includes(tagQuery));
+      const toggleTag = (tag) => {
+        setSelectedTags((cur) => {
+          if (!multiSelect) return cur.length === 1 && cur[0] === tag ? [] : [tag];
+          return cur.includes(tag) ? cur.filter((item) => item !== tag) : [...cur, tag];
+        });
+      };
 
       const dirtyChanges = useMemo(() => {
         if (!brains) return [];
@@ -1780,16 +1835,17 @@ window.__ModuleLoader__.load({
             setPathMenu(null);
           },
         }, '复制路径')) : null,
-        h('div', { style: S.header }, h('h2', { style: S.title }, '记忆日历',
-          h('span', { style: { marginLeft: 6, fontSize: 10, fontWeight: 400, opacity: 0.55, verticalAlign: 'middle' } }, 'Beta 2.0'))),
+        h('div', { style: S.header },
+          h('div', { style: S.heroTop },
+            h('span', { style: S.eyebrow }, 'LOCAL MEMORY'),
+            h('h2', { style: S.title }, '记忆日历'),
+            h('span', { style: S.versionBadge, title: '版本 1.0.0-beta.3 · 本地优先' }, 'Beta 2.0'))),
         h('div', { style: S.stats },
           h('div', { style: S.card }, h('div', { style: S.num }, data.packages), h('div', { style: S.label }, '文本包')),
-          h('div', { style: S.card }, h('div', { style: S.num }, data.episodes), h('div', { style: S.label }, 'episode')),
+          h('div', { style: S.card }, h('div', { style: S.num }, data.episodes), h('div', { style: S.label }, '记忆片段')),
           h('div', { style: S.card }, h('div', { style: S.num }, (data.tags || []).length), h('div', { style: S.label }, '子标签'))),
-        h('div', { style: { ...S.saveNote, marginTop: -8, marginBottom: 14 } },
-          '文本包只含对话文本；原始归档（完整保存）是 Beta 3.0 目标。'),
-        h('div', { style: S.panel },
-          h('h3', { style: S.sectionTitle }, '通知'),
+        h('div', { style: S.notice },
+          h('h3', { style: S.noticeTitle }, '通知'),
           h('div', { style: S.saveNote }, '检查点成功时，在屏幕顶部居中显示提示，约 10 秒后消失。'),
           h('div', { style: S.saveNote }, '提示只在本应用内显示，不进入 Windows 通知中心；DSH 窗口最小化时可能看不到。'),
           h('div', { style: S.saveNote }, '检查点失败不会显示成功提示。通知目前没有可调开关，也没有系统通知选项。'),
@@ -2075,7 +2131,7 @@ window.__ModuleLoader__.load({
                 },
               }, '创建'))))
             : null,
-          h('div', { style: S.saveNote }, brainMsg || '大脑只在设置里调整；连接是显式动作，不会自动发生。'))
+          h('div', { style: S.saveNote }, brainMsg || '大脑与连接在此页调整。'))
           : null,
         h('div', { style: S.columns },
           h('div', { style: S.col },
@@ -2084,27 +2140,54 @@ window.__ModuleLoader__.load({
               onClick: () => setTagsOpen((v) => !v),
               title: tagsOpen ? '收起子标签' : '展开子标签',
             }, `子标签 ${tagsOpen ? '▾' : '▸'} ${tagQuery ? `${filteredTags.length}/${(data.tags || []).length}` : (data.tags || []).length}`),
-            tagsOpen ? h('input', {
-              type: 'search',
-              value: tagSearch,
-              onChange: (e) => setTagSearch(e.target.value),
-              placeholder: '搜索子标签…',
-              style: { ...S.input, width: '100%', boxSizing: 'border-box', marginBottom: 8 },
-            }) : null,
-            selectedTag ? h('div', { style: S.rowMeta },
-              h('span', {
+            tagsOpen ? h('div', {
+              style: { ...S.rowInline, flexWrap: 'nowrap', gap: 8, marginBottom: 8 },
+            },
+              h('input', {
+                type: 'search',
+                value: tagSearch,
+                onChange: (e) => setTagSearch(e.target.value),
+                placeholder: '搜索子标签…',
+                style: { ...S.input, flex: '1 1 auto', minWidth: 0, width: '100%', boxSizing: 'border-box' },
+              }),
+              h('label', {
+                style: { ...S.field, whiteSpace: 'nowrap', cursor: 'pointer', flex: '0 0 auto' },
+                title: '勾选后可选择多个子标签；包按任一标签匹配',
+              },
+                h('input', {
+                  type: 'checkbox',
+                  checked: multiSelect,
+                  onChange: (e) => {
+                    const on = e.target.checked;
+                    setMultiSelect(on);
+                    if (!on) setSelectedTags((cur) => cur.slice(0, 1));
+                  },
+                }),
+                '多选')) : null,
+            selectedTags.length ? h('div', {
+              style: { ...S.rowInline, gap: 6, marginBottom: 8 },
+            },
+              ...selectedTags.map((tag) => h('span', {
+                key: tag,
                 style: { ...S.tag, ...S.tagActive },
-                onClick: () => setSelectedTag(''),
+                onClick: () => toggleTag(tag),
                 title: '点击取消筛选',
-              }, `${selectedTag} ×`)) : null,
+              }, `${tag} ×`)),
+              multiSelect ? h('button', {
+                type: 'button',
+                style: S.btn,
+                onClick: () => setSelectedTags([]),
+                title: '取消全部已选子标签',
+              }, '一键取消') : null) : null,
             tagsOpen
               ? (filteredTags.length
-                ? filteredTags.slice(0, 80).map((t) => h('span', {
-                  key: t.tag,
-                  style: t.tag === selectedTag ? { ...S.tag, ...S.tagActive } : S.tag,
-                  onClick: () => setSelectedTag((cur) => (cur === t.tag ? '' : t.tag)),
-                  title: `出现 ${t.count} 次`,
-                }, `${t.tag} ${t.count}`))
+                ? h('div', { style: S.tagList },
+                  filteredTags.slice(0, 80).map((t) => h('span', {
+                    key: t.tag,
+                    style: selectedTags.includes(t.tag) ? { ...S.tag, ...S.tagActive } : S.tag,
+                    onClick: () => toggleTag(t.tag),
+                    title: `出现 ${t.count} 次`,
+                  }, `${t.tag} ${t.count}`)))
                 : h('div', { style: S.rowMeta }, '没有匹配的子标签。'))
               : h('div', { style: S.rowMeta }, '已收起；点标题展开。')),
           h('div', { style: S.col },
@@ -2112,8 +2195,14 @@ window.__ModuleLoader__.load({
               h('h3', {
                 style: { ...S.sectionTitle, margin: 0, cursor: 'pointer', userSelect: 'none' },
                 onClick: () => setPackagesOpen((v) => !v),
-                title: packagesOpen ? '收起最近的包' : '展开最近的包',
-              }, `${selectedTag ? `包含「${selectedTag}」的包` : (month || day ? '筛选结果' : '最近的包')} ${packagesOpen ? '▾' : '▸'}`),
+                title: selectedTags.length
+                  ? `已选子标签：${selectedTags.join('、')}`
+                  : (packagesOpen ? '收起最近的包' : '展开最近的包'),
+              }, `${selectedTags.length === 1
+                ? `包含「${selectedTags[0]}」的包`
+                : selectedTags.length > 1
+                  ? `包含任一标签（${selectedTags.length}）的包`
+                  : (month || day ? '筛选结果' : '最近的包')} ${packagesOpen ? '▾' : '▸'}`),
               h('div', { style: { ...S.rowInline, marginBottom: 0 } },
                 packagesOpen ? h(React.Fragment, null,
                   h('label', { style: S.field }, '月',
@@ -2141,9 +2230,8 @@ window.__ModuleLoader__.load({
             packagesOpen ? h(React.Fragment, null,
               filtered.length === 0 ? h('div', { style: S.rowMeta }, '没有匹配的包。') : null,
               filtered.map((p) => {
-                const tags = selectedTag && (p.filterTags || []).includes(selectedTag) && !(p.tags || []).includes(selectedTag)
-                  ? [selectedTag, ...(p.tags || [])]
-                  : (p.tags || []);
+                const matchedTags = selectedTags.filter((tag) => (p.filterTags || []).includes(tag) && !(p.tags || []).includes(tag));
+                const tags = matchedTags.length ? [...matchedTags, ...(p.tags || [])] : (p.tags || []);
                 const shownTags = tags.slice(0, 5);
                 const extraTags = tags.length - shownTags.length;
                 const id = String(p.id || '');
@@ -2162,7 +2250,7 @@ window.__ModuleLoader__.load({
               }))
               : h('div', { style: S.rowMeta }, '已收起；点标题展开。')),
         h('p', { style: S.note },
-          '这里只展示索引；原文用 memory_read / memory_expand 查看。标签的置顶/忽略/合并尚未实现。')));
+          '原文可用 memory_read / memory_expand 查看。')));
     }
 
     function MemoryHelp() {
@@ -2213,6 +2301,7 @@ window.__ModuleLoader__.load({
         ]),
         section('当前限制', [
           li('文本包只含 user / assistant 文本，不含推理、工具完整输出、附件。'),
+          li('原始归档（完整保存）是 Beta 3.0 目标。'),
           li('没有独立 pin 管理页、没有云同步、没有语义向量检索。'),
           li('插件本地 HTTP 路由还没有真正的 token 鉴权。'),
           p('升级 DSH 或插件前，先备份 .memory-calendar。'),
